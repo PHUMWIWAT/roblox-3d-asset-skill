@@ -1,0 +1,8 @@
+name = "lantern"
+description = "A square street lantern that hangs from a handle and glows warm orange at night"
+size_studs = [1.5, 1.5, 3.3]
+parts = ["base", "four corner posts", "glass box", "flame", "pyramid cap", "ring handle"]
+moving = ["handle swings on the cap, -80 to 80 degrees"]
+materials = ["dark painted metal frame", "clear glass", "glowing orange flame", "brushed steel handle"]
+style = "stylised, chunky proportions, readable from 30 studs away"
+max_triangles = 5000

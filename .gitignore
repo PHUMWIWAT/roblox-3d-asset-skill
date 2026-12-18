@@ -1,0 +1,44 @@
+# Third-party agent skills, restored with `npx skills install` and `npx antislop-ai`
+skills-lock.json
+.agents/skills/
+.codex/skills/
+.claude/skills/antislop/
+.claude/skills/antislop-code/
+.claude/skills/antislop-copywriting/
+.claude/skills/blender-animation/
+.claude/skills/blender-export/
+.claude/skills/blender-materials/
+.claude/skills/blender-modeling/
+.claude/skills/blender-pbr-materials/
+.claude/skills/blender-uv-texturing/
+.claude/skills/create-game-assets/
+.claude/skills/github-actions-templates/
+.claude/skills/inspect-glb/
+.claude/skills/python-testing-patterns/
+.claude/skills/roblox-luau/
+.claude/skills/roblox-studio-workflow/
+.claude/skills/skill-creator/
+.claude/skills/writing-for-agents/
+.claude/settings.local.json
+
+# Downloaded sand3d API reference (fetched by `roblox-asset fetch-docs`)
+prompts/vendor/
+
+# Generated output
+output/
+*.glb
+!tests/fixtures/*.glb
+*.blend1
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+.env
+.DS_Store
+Thumbs.db

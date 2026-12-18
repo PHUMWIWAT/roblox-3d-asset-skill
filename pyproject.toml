@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roblox-3d-asset-skill"
+version = "0.1.0"
+description = "Text to sand3d program to GLB to Roblox Studio, for AI agents"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+blender = ["sand3d>=1.7,<2; python_version != '3.12'"]
+claude = ["anthropic"]
+openai = ["openai"]
+dev = ["pytest>=8", "ruff"]
+
+[project.scripts]
+roblox-asset = "roblox_asset_skill.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

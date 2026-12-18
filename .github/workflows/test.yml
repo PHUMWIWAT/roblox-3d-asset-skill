@@ -1,0 +1,41 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests blender_scripts
+      - run: pytest -q
+
+  build-with-sand3d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Libraries bpy loads at import
+        run: sudo apt-get update && sudo apt-get install -y libxkbcommon0 libsm6 libxi6 libxrender1 libgl1
+      - run: pip install -e ".[dev,blender]"
+      - run: pytest -q tests/test_build.py
+      - run: |
+          roblox-asset build prompts/examples/lantern.py -o output/lantern.glb
+          roblox-asset verify output/lantern.glb --max-triangles 5000
