@@ -22,7 +22,7 @@ Three assets built with the skill, rendered from their programs with `scripts/re
 ## Install
 
 ```bash
-git clone <this repo> roblox-3d-asset-skill
+git clone https://github.com/PHUMWIWAT/roblox-3d-asset-skill.git
 cd roblox-3d-asset-skill
 python -m venv .venv && .venv/Scripts/activate      # Python 3.13 or 3.11
 pip install -e ".[blender]"
@@ -38,8 +38,8 @@ The skill is `SKILL.md` at the root. Agents that read skills pick it up from the
 
 | Agent | How to add it |
 |---|---|
-| Claude Code | `npx skills add <this repo> -a claude-code`, or copy the folder into `.claude/skills/` |
-| Codex | `npx skills add <this repo> -a codex`, or copy it into `.agents/skills/` |
+| Claude Code | `npx skills add PHUMWIWAT/roblox-3d-asset-skill -a claude-code`, or copy the folder into `.claude/skills/` |
+| Codex | `npx skills add PHUMWIWAT/roblox-3d-asset-skill -a codex`, or copy it into `.agents/skills/` |
 | Antigravity | copy it into `.agents/skills/` of your project |
 | Any chat model | `roblox-asset prompt tasks/x.toml --part system`, then `--part task`; paste both |
 
