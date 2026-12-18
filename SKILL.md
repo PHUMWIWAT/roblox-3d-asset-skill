@@ -11,10 +11,14 @@ The pipeline: a task file, a sand3d program, a GLB, a check, then Roblox Studio.
 tasks/<name>.toml -> programs/<name>.py -> output/<name>.glb -> roblox-asset verify -> Studio Importer
 ```
 
+Every path in this file is relative to the folder that holds this `SKILL.md`, wherever it was
+installed (for example `.claude/skills/roblox-3d-asset-skill/`), not to the user's project. Run the
+commands below from that folder. `fetch-docs` and `generate` write into it whatever the current folder.
+
 ## Setup (once)
 
 1. Python 3.13 or 3.11. sand3d's `bpy` dependency has no wheel for 3.12.
-2. `pip install -e ".[blender]"`
+2. `pip install -e ".[blender]"`, from the skill folder.
 3. `roblox-asset fetch-docs` downloads the sand3d API reference and assembly guidelines into `prompts/vendor/`.
 
 ## Make an asset
