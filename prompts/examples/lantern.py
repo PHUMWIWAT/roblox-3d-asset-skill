@@ -7,8 +7,8 @@ def build(w=420, h=700, base_h=60, post=30, cap_h=160, handle_d=180):
     glass = s3d.at(make_glass(w - 2 * post, h), z=base_h)
     flame = s3d.at(make_flame(w / 4, h / 2), z=base_h + h / 4)
     cap = s3d.at(make_cap(w, cap_h), z=base_h + h)
-    handle = s3d.at(make_handle(handle_d), on=cap.face("+Z"), rx=90)
-    s3d.joint("handle_swing", handle, cap.face("+Z"), axis="+X", range=(-80, 80))
+    handle = s3d.at(make_handle(handle_d), on=s3d.bbox(cap, "+Z"), rx=90)
+    s3d.joint("handle_swing", handle, s3d.bbox(cap, "+Z"), axis="+X", range=(-80, 80))
     return s3d.assembly("lantern", base, posts, glass, flame, cap, handle)
 
 
