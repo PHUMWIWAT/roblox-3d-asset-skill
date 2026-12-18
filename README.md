@@ -17,6 +17,16 @@ tasks/lantern.toml -> programs/lantern.py -> output/lantern.glb -> verify -> Rob
 | [task](tasks/chest.toml) · [program](programs/chest.py) | [task](tasks/windmill.toml) · [program](programs/windmill.py) | [task](tasks/quad_bike.toml) · [program](programs/quad_bike.py) |
 | Lid on a hinge, 0 to 110 degrees | Sails on a continuous joint | Wheels spin; front wheels and handlebar steer together |
 
+Nature set, built with `--pbr` for generated colour, roughness and normal maps. The modelling
+follows techniques studied in Sandflow's [Sand3D Nature](https://huggingface.co/datasets/Sandflow/sand3d-nature)
+dataset (CC BY 4.0): branches that split along splines, leaves placed at the golden angle, and petals in layers.
+
+| Glow mushrooms | Oak tree | Lotus |
+|---|---|---|
+| ![Glowing mushrooms swaying on a mossy rock](docs/previews/glow_mushrooms.gif) | ![Oak tree swaying in the wind](docs/previews/oak_tree.gif) | ![Lotus opening from a bud on a lily pad](docs/previews/lotus.gif) |
+| [task](tasks/glow_mushrooms.toml) · [program](programs/glow_mushrooms.py) | [task](tasks/oak_tree.toml) · [program](programs/oak_tree.py) | [task](tasks/lotus.toml) · [program](programs/lotus.py) |
+| Mushrooms sway out of step; caps, gills and spots glow | Trunk sways and the canopy follows | 24 petals in three layers open on one joint; the centre glows |
+
 ## Install
 
 ```bash
@@ -82,7 +92,7 @@ and one worked example.
 | `roblox-asset prompt TASK` | Prints the task prompt; `--part system` prints the system prompt |
 | `roblox-asset generate TASK --agent NAME` | Asks a model for the program, writes `programs/<name>.py` |
 | `roblox-asset check PROGRAM` | Static check: only `sand3d`, `math` and `numpy` imports, no file access, a `build()` |
-| `roblox-asset build PROGRAM -o OUT.glb` | Runs `build()` and exports the GLB; `--trace` writes bounds and joints as JSON |
+| `roblox-asset build PROGRAM -o OUT.glb` | Runs `build()` and exports the GLB; `--trace` writes bounds and joints as JSON; `--pbr` adds UVs and embedded colour, roughness/metallic and normal maps |
 | `roblox-asset verify GLB` | Fails on external textures, non PNG/JPEG images and meshes over 20,000 triangles |
 
 The scripts in `blender_scripts/` convert an OBJ, FBX or glTF from elsewhere, or bake a rig's
@@ -99,10 +109,19 @@ GIF. It needs `ffmpeg` on the path.
 ```bash
 python scripts/render_preview.py programs/chest.py docs/previews/chest.gif --pose lid=0,0,105,105,0
 python scripts/render_preview.py programs/windmill.py docs/previews/windmill.gif --spin sails=90 --frames 36
+python scripts/render_preview.py programs/lotus.py docs/previews/lotus.gif --pbr --night --pose bloom=0,60,60,0 --glow 0.5,1.2,1.2,0.5 --frames 60 --zoom 1.3
 ```
 
-`--pose PART=V0,V1,...` eases a jointed part through its values, `--spin PART=DEG` turns it at
-constant speed, `--orbit DEG` turns the camera. An output ending in `.png` renders one still.
+| Flag | Does |
+|---|---|
+| `--pose NAME=V0,V1,...` | Eases a jointed part, or a joint by name, through its values |
+| `--spin NAME=DEG` | Turns a continuous joint at constant speed |
+| `--orbit DEG` | Turns the camera around the model |
+| `--pbr` | Adds the same texture maps as `roblox-asset build --pbr` |
+| `--night`, `--glow V0,V1,...` | Dark sky with bloom; scales every emission strength over the loop |
+| `--zoom`, `--elevation`, `--azimuth` | Camera distance and angle |
+
+An output ending in `.png` renders one still.
 
 </details>
 
@@ -114,7 +133,7 @@ SKILL.md                 the skill the agent reads
 prompts/                 system prompt, task template, worked example; vendor/ is fetched
 tasks/                   one TOML file per asset
 programs/                sand3d programs built from the tasks
-src/roblox_asset_skill/  CLI, prompt builder, program check, GLB verifier, model adapters
+src/roblox_asset_skill/  CLI, prompt builder, program check, GLB verifier, PBR maps, model adapters
 scripts/                 GIF preview renderer
 docs/previews/           the example GIFs
 blender_scripts/         import any OBJ/FBX/glTF to GLB; bake rig animations

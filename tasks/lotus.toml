@@ -1,0 +1,8 @@
+name = "lotus"
+description = "A glowing pink lotus with three layers of pointed petals on a small round pond, with notched lily pads and a closed bud"
+size_studs = [5.5, 5.5, 2]
+parts = ["pond with a stone rim", "five notched lily pads", "seed pod centre with stamens", "petals in three layers: 10, 8 and 6", "closed bud on a stem"]
+moving = ["petals open from a bud: outer layer 0 to 60 degrees, middle and inner layers follow at smaller angles"]
+materials = ["opaque blue water", "green pads in two shades", "pink petals, paler toward the centre, with a soft glow", "glowing yellow centre"]
+style = "stylised, smooth shaded, PBR texture maps, glows at night"
+max_triangles = 17000

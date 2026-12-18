@@ -1,0 +1,8 @@
+name = "glow_mushrooms"
+description = "A cluster of glowing cyan and violet mushrooms with curved stems and white spots, growing from a mossy rock with grass and pebbles"
+size_studs = [3.5, 3.5, 3]
+parts = ["mossy rock", "grass tufts", "pebbles", "four large mushrooms: curved stem, cap, gill fins, glowing spots", "three small mushrooms"]
+moving = ["large mushrooms sway on their stems, -12 to 12 degrees, neighbours out of step"]
+materials = ["moss", "grass", "grey pebbles", "pale stems", "glowing cyan and violet caps and gills", "bright white spots"]
+style = "stylised, smooth shaded, PBR texture maps, glows at night"
+max_triangles = 9000

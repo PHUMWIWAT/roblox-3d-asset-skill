@@ -1,0 +1,8 @@
+name = "oak_tree"
+description = "An oak tree with branching limbs and lobed leaves in three greens, on a grassy mound with spreading roots and a few stones"
+size_studs = [9, 9, 10]
+parts = ["grassy mound with grass tufts", "three stones", "spreading roots", "curved trunk", "canopy: limbs, branches, twigs, lobed oak leaves"]
+moving = ["trunk sways at its base, -5 to 5 degrees, and the canopy follows at the trunk top"]
+materials = ["bark", "leaves in three greens", "grass", "grey rock"]
+style = "stylised, smooth shaded, PBR texture maps"
+max_triangles = 20000
