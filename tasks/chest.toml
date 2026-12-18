@@ -1,0 +1,8 @@
+name = "chest"
+description = "A wooden treasure chest with iron bands, a rounded lid and a gold lock, full of gold coins"
+size_studs = [3, 2, 2.5]
+parts = ["box body", "rounded lid", "iron bands on body and lid", "gold lock plate", "gold coin pile inside"]
+moving = ["lid opens on a hinge along the back edge, 0 to 110 degrees"]
+materials = ["warm oak planks", "dark iron bands", "shiny gold lock", "glowing gold coins"]
+style = "stylised, chunky proportions, readable from 30 studs away"
+max_triangles = 6000

@@ -1,0 +1,8 @@
+name = "quad_bike"
+description = "A chunky off-road quad bike (ATV) with four fat knobby tyres, handlebars and racks"
+size_studs = [7, 4.2, 4]
+parts = ["chassis frame", "body shell with front and rear fenders", "seat", "handlebar with grips", "headlights", "front and rear racks", "four wheels with tyres and rims"]
+moving = ["each wheel spins about its axle", "front wheels and handlebar steer, -30 to 30 degrees"]
+materials = ["bright red plastic body", "black rubber tyres and grips", "grey steel frame and rims", "black leather seat", "glowing white headlights"]
+style = "stylised, chunky proportions, readable from 30 studs away"
+max_triangles = 12000

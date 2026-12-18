@@ -1,0 +1,8 @@
+name = "windmill"
+description = "A countryside windmill: stone base, tapered wooden tower, cone roof and four lattice sails"
+size_studs = [9, 6, 13]
+parts = ["stone base", "tapered octagonal tower", "door", "two windows", "cone roof cap", "hub", "four lattice sails"]
+moving = ["sails turn continuously about the hub shaft"]
+materials = ["grey stone", "white painted wood", "red roof", "dark wood door and sail frames", "cream sail cloth"]
+style = "stylised, chunky proportions, readable from 50 studs away"
+max_triangles = 8000
