@@ -51,7 +51,7 @@ def _check(args) -> int:
 def _build(args) -> int:
     from .build import build_glb
 
-    print(f"wrote {build_glb(args.program, args.output, trace=args.trace)}")
+    print(f"wrote {build_glb(args.program, args.output, trace=args.trace, pbr=args.pbr)}")
     return 0
 
 
@@ -97,6 +97,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("program")
     p.add_argument("-o", "--output", required=True)
     p.add_argument("--trace", action="store_true", help="also write <stem>.trace.json")
+    p.add_argument("--pbr", action="store_true", help="add generated colour, roughness and normal maps")
     p.set_defaults(func=_build)
 
     p = sub.add_parser("verify", help="check a GLB against Roblox import limits")

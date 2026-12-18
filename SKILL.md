@@ -27,7 +27,7 @@ commands below from that folder. `fetch-docs` and `generate` write into it whate
 2. **Read the vocabulary.** Read `prompts/system.md`, then `prompts/vendor/sand3d_api.md` and `prompts/vendor/sand3d_guidelines.md` in full. Do not write sand3d from memory: the verbs are `extrude`, `box`, `cut`, `group`, `assembly`, `joint`, `material`, and the signatures matter.
 3. **Write the program** in `programs/<name>.py`. It defines `build()` and returns the root. It does not call `s3d.export` and imports nothing but `sand3d`, `math` and `numpy`. `prompts/examples/lantern.py` shows the shape.
 4. **Check it:** `roblox-asset check programs/<name>.py`. Fix every error it prints.
-5. **Build it:** `roblox-asset build programs/<name>.py -o output/<name>.glb --trace`.
+5. **Build it:** `roblox-asset build programs/<name>.py -o output/<name>.glb --trace`. Add `--pbr` when the task asks for textures: sand3d makes no UVs or image maps, so this step adds box-projected UVs and generated colour, roughness/metallic and normal maps, chosen by each material's preset (`bark`, `leaf`, `moss`, `rock`, `water` and others).
 6. **Verify the GLB:** `roblox-asset verify output/<name>.glb`. It fails on external textures, bad image types and any mesh over 20,000 triangles.
 7. **Import:** follow `roblox/roblox_import_guide.md`. Set the Importer's Scale Unit to Meter: sand3d exports in metres.
 
