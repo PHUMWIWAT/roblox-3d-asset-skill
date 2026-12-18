@@ -110,4 +110,5 @@ pytest -q
 
 ## License
 
-Apache-2.0, as sand3d. See [LICENSE](LICENSE) and [CONTRIBUTING.md](CONTRIBUTING.md).
+Copyright 2026 PHUMWIWAT. Apache-2.0, as sand3d. See [LICENSE](LICENSE), [NOTICE](NOTICE) and
+[CONTRIBUTING.md](CONTRIBUTING.md).
