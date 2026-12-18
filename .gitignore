@@ -1,5 +1,7 @@
 # Third-party agent skills, restored with `npx skills install` and `npx antislop-ai`
 skills-lock.json
+CLAUDE.md
+AGENTS.md
 .agents/skills/
 .codex/skills/
 .claude/skills/antislop/
@@ -20,6 +22,9 @@ skills-lock.json
 .claude/skills/skill-creator/
 .claude/skills/writing-for-agents/
 .claude/settings.local.json
+
+# Research notes from before the build
+docs/deep-research-report*.md
 
 # Downloaded sand3d API reference (fetched by `roblox-asset fetch-docs`)
 prompts/vendor/
